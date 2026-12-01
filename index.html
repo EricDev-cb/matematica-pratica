@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#10192d" />
-    <meta name="description" content="Pratique adição, subtração e multiplicação com desafios rápidos e feedback imediato." />
+    <meta name="description" content="Pratique operações, expressões e equações com desafios rápidos e feedback imediato." />
     <title>Matemática em Jogo — Pense. Calcule. Avance.</title>
     <link rel="icon" href="logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
@@ -17,7 +17,10 @@
           <span class="brand-mark" aria-hidden="true"><span>+</span><span>×</span></span>
           <span class="brand-name">Matemática <strong>em Jogo</strong></span>
         </a>
-        <div class="header-note"><span class="pulse-dot"></span> seu ritmo, suas regras</div>
+        <div class="topbar-actions">
+          <div class="header-note"><span class="pulse-dot"></span> seu ritmo, suas regras</div>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tema escuro</span></button>
+        </div>
       </header>
 
       <main>
@@ -25,7 +28,7 @@
           <div class="intro-copy">
             <p class="eyebrow">TREINO RÁPIDO · RESULTADO REAL</p>
             <h1 id="page-title">Pense.<br /><em>Calcule.</em> Avance.</h1>
-            <p class="intro-text">Pequenos desafios, grandes descobertas. Escolha uma operação e transforme alguns minutos em confiança.</p>
+            <p class="intro-text">Pequenos desafios, grandes descobertas. Escolha uma categoria e transforme alguns minutos em confiança.</p>
           </div>
           <div class="intro-badge" aria-label="Meta da sessão: 10 desafios">
             <span class="badge-number">10</span>
@@ -43,55 +46,37 @@
               <span class="mini-icon" aria-hidden="true">↗</span>
             </div>
 
-            <div class="operation-list" role="group" aria-label="Operação">
-              <button class="operation-option is-selected" data-operation="addition" type="button">
-                <span class="operation-symbol">+</span>
-                <span><strong>Adição</strong><small>somar ideias</small></span>
-                <span class="checkmark" aria-hidden="true">✓</span>
-              </button>
-              <button class="operation-option" data-operation="subtraction" type="button">
-                <span class="operation-symbol">−</span>
-                <span><strong>Subtração</strong><small>encontrar diferenças</small></span>
-                <span class="checkmark" aria-hidden="true">✓</span>
-              </button>
-              <button class="operation-option" data-operation="multiplication" type="button">
-                <span class="operation-symbol">×</span>
-                <span><strong>Multiplicação</strong><small>pensar em grupos</small></span>
-                <span class="checkmark" aria-hidden="true">✓</span>
-              </button>
-              <button class="operation-option" data-operation="mixed" type="button">
-                <span class="operation-symbol">✦</span>
-                <span><strong>Misto</strong><small>um pouco de tudo</small></span>
-                <span class="checkmark" aria-hidden="true">✓</span>
-              </button>
+            <div class="operation-list" role="group" aria-label="Categoria de exercício">
+              <button class="operation-option is-selected" aria-pressed="true" data-operation="addition" type="button"><span class="operation-symbol">+</span><span><strong>Adição</strong><small>somar ideias</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
+              <button class="operation-option" aria-pressed="false" data-operation="subtraction" type="button"><span class="operation-symbol">−</span><span><strong>Subtração</strong><small>encontrar diferenças</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
+              <button class="operation-option" aria-pressed="false" data-operation="multiplication" type="button"><span class="operation-symbol">×</span><span><strong>Multiplicação</strong><small>pensar em grupos</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
+              <button class="operation-option" aria-pressed="false" data-operation="division" type="button"><span class="operation-symbol">÷</span><span><strong>Divisão</strong><small>repartir com precisão</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
+              <button class="operation-option" aria-pressed="false" data-operation="parentheses" type="button"><span class="operation-symbol">( )</span><span><strong>Parênteses</strong><small>respeitar a ordem</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
+              <button class="operation-option" aria-pressed="false" data-operation="factorial" type="button"><span class="operation-symbol">n!</span><span><strong>Fatorial</strong><small>multiplicar até n</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
+              <button class="operation-option" aria-pressed="false" data-operation="double-factorial" type="button"><span class="operation-symbol">n!!</span><span><strong>Duplo fatorial</strong><small>saltar de dois em dois</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
+              <button class="operation-option" aria-pressed="false" data-operation="linear" type="button"><span class="operation-symbol">x</span><span><strong>1º grau</strong><small>descobrir o x</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
+              <button class="operation-option" aria-pressed="false" data-operation="quadratic" type="button"><span class="operation-symbol">x²</span><span><strong>2º grau</strong><small>encontrar uma raiz</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
+              <button class="operation-option" aria-pressed="false" data-operation="mixed" type="button"><span class="operation-symbol">✦</span><span><strong>Misto</strong><small>um pouco de tudo</small></span><span class="checkmark" aria-hidden="true">✓</span></button>
             </div>
 
             <div class="panel-divider"></div>
-            <div class="tip-card">
-              <span class="tip-icon" aria-hidden="true">✦</span>
-              <p><strong>Dica de hoje</strong><br />Errar também é uma forma de descobrir.</p>
-            </div>
+            <div class="tip-card"><span class="tip-icon" aria-hidden="true">✦</span><p><strong>Dica de hoje</strong><br />Errar também é uma forma de descobrir.</p></div>
           </aside>
 
           <section class="practice-area" aria-labelledby="practice-title">
             <div class="progress-row">
-              <div>
-                <p class="section-kicker">02 / RESOLVA</p>
-                <h2 id="practice-title">Desafio <span id="question-number">01</span><span class="muted"> / 10</span></h2>
-              </div>
+              <div><p class="section-kicker">02 / RESOLVA</p><h2 id="practice-title">Desafio <span id="question-number">01</span><span class="muted"> / 10</span></h2></div>
               <div class="progress-meta"><span id="progress-percent">10%</span><span>progresso</span></div>
             </div>
-            <div class="progress-track" aria-label="Progresso da rodada" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
-              <span id="progress-fill"></span>
-            </div>
+            <div class="progress-track" aria-label="Progresso: desafio 1 de 10" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"><span id="progress-fill"></span></div>
 
             <div class="question-card panel-card">
               <div class="question-topline"><span id="operation-label">ADICIONE</span><span class="question-spark" aria-hidden="true">✳</span></div>
-              <div class="equation" aria-live="polite"><span id="first-number">7</span><span id="operator">+</span><span id="second-number">5</span><span>=</span><span class="answer-slot" id="answer-preview">?</span></div>
+              <div class="equation" id="question-expression" aria-live="polite">7 + 5 = <span class="answer-slot" id="answer-preview">?</span></div>
               <p class="question-hint" id="question-hint">Qual é o resultado?</p>
               <form class="answer-form" id="answer-form">
                 <label class="sr-only" for="answer-input">Digite sua resposta</label>
-                <input id="answer-input" inputmode="numeric" autocomplete="off" type="number" placeholder="sua resposta" aria-describedby="question-hint" />
+                <input id="answer-input" inputmode="numeric" autocomplete="off" type="number" step="1" placeholder="sua resposta" aria-describedby="question-hint" />
                 <button class="primary-button" type="submit"><span>Conferir</span><span aria-hidden="true">↗</span></button>
               </form>
               <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
@@ -104,36 +89,19 @@
             <div class="score-heading"><p class="section-kicker">03 / ACOMPANHE</p><span class="trophy" aria-hidden="true">♢</span></div>
             <h2>Sua performance</h2>
             <div class="score-main"><span id="score-value">0</span><small>pontos</small></div>
-            <div class="stats-grid">
-              <div class="stat"><span class="stat-value" id="correct-count">0</span><span class="stat-label">acertos</span></div>
-              <div class="stat"><span class="stat-value" id="wrong-count">0</span><span class="stat-label">erros</span></div>
-              <div class="stat"><span class="stat-value" id="streak-count">0</span><span class="stat-label">sequência</span></div>
-              <div class="stat"><span class="stat-value" id="best-count">0</span><span class="stat-label">melhor</span></div>
-            </div>
+            <div class="stats-grid"><div class="stat"><span class="stat-value" id="correct-count">0</span><span class="stat-label">acertos</span></div><div class="stat"><span class="stat-value" id="wrong-count">0</span><span class="stat-label">erros</span></div><div class="stat"><span class="stat-value" id="streak-count">0</span><span class="stat-label">sequência</span></div><div class="stat"><span class="stat-value" id="best-count">0</span><span class="stat-label">melhor</span></div></div>
             <div class="score-message" id="score-message">Comece com calma. A constância vem primeiro.</div>
             <button class="secondary-button" id="reset-button" type="button"><span aria-hidden="true">↻</span> Nova rodada</button>
           </aside>
         </section>
 
-        <section class="bottom-note" aria-label="Mensagem motivacional">
-          <span class="note-line"></span><p>Uma conta de cada vez. <strong>Você consegue.</strong></p><span class="note-line"></span>
-        </section>
+        <section class="bottom-note" aria-label="Mensagem motivacional"><span class="note-line"></span><p>Uma conta de cada vez. <strong>Você consegue.</strong></p><span class="note-line"></span></section>
       </main>
-
       <footer class="footer"><span>Matemática em Jogo</span><span>feito para aprender brincando</span></footer>
     </div>
 
     <div class="completion-modal" id="completion-modal" role="dialog" aria-modal="true" aria-labelledby="completion-title" hidden>
-      <div class="modal-card">
-        <button class="modal-close" id="modal-close" type="button" aria-label="Fechar resumo">×</button>
-        <span class="modal-star" aria-hidden="true">✦</span>
-        <p class="section-kicker">RODADA CONCLUÍDA</p>
-        <h2 id="completion-title">Você chegou até o fim!</h2>
-        <p class="modal-text">Cada tentativa ajudou seu cérebro a ficar mais forte.</p>
-        <div class="modal-result"><span id="modal-score">0</span><small>pontos conquistados</small></div>
-        <div class="modal-stats"><span><strong id="modal-correct">0</strong> acertos</span><span><strong id="modal-streak">0</strong> melhor sequência</span></div>
-        <button class="primary-button" id="modal-restart" type="button"><span>Jogar outra rodada</span><span aria-hidden="true">↗</span></button>
-      </div>
+      <div class="modal-card"><button class="modal-close" id="modal-close" type="button" aria-label="Fechar resumo">×</button><span class="modal-star" aria-hidden="true">✦</span><p class="section-kicker">RODADA CONCLUÍDA</p><h2 id="completion-title">Você chegou até o fim!</h2><p class="modal-text">Cada tentativa ajudou seu cérebro a ficar mais forte.</p><div class="modal-result"><span id="modal-score">0</span><small>pontos conquistados</small></div><div class="modal-stats"><span><strong id="modal-correct">0</strong> acertos</span><span><strong id="modal-streak">0</strong> melhor sequência</span></div><button class="primary-button" id="modal-restart" type="button"><span>Jogar outra rodada</span><span aria-hidden="true">↗</span></button></div>
     </div>
   </body>
 </html>
