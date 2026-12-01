@@ -77,12 +77,18 @@ function createQuestion() {
   updateProgress();
 }
 
+
 function updateProgress() {
-  const percent = Math.round((state.questionIndex / TOTAL_QUESTIONS) * 100);
-  elements.questionNumber.textContent = String(state.questionIndex).padStart(2, '0');
+  const completed = state.questionIndex - 1;
+  const percent = Math.round((completed / TOTAL_QUESTIONS) * 100);
+
+  elements.questionNumber.textContent =
+    String(state.questionIndex).padStart(2, '0');
+
   elements.progressPercent.textContent = `${percent}%`;
   elements.progressFill.style.width = `${percent}%`;
-  elements.progressTrack.setAttribute('aria-valuenow', state.questionIndex);
+
+  elements.progressTrack.setAttribute('aria-valuenow', completed);
 }
 
 function updateStats() {
@@ -154,6 +160,9 @@ function skipQuestion() {
 }
 
 function finishRound() {
+  elements.progressPercent.textContent = '100%';
+  elements.progressFill.style.width = '100%';
+  elements.progressTrack.setAttribute('aria-valuenow', TOTAL_QUESTIONS);
   state.roundFinished = true;
   elements.modalScore.textContent = state.score;
   elements.modalCorrect.textContent = state.correct;
