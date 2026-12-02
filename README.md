@@ -6,8 +6,6 @@
 
 
 
-Site estático, responsivo e sem dependências para praticar adição, subtração e multiplicação.
-
 ## Recursos
 
 - Modos de adição, subtração, multiplicação e treino misto.
